@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | Employee Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    /* ===== BASE ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      width: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      color: #333;
+    }
+
+    /* ===== CONTAINER ===== */
+    .login-container {
+      position: relative;
+      z-index: 10;
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      padding: 50px 40px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    /* ===== LOGO & TEXT ===== */
+    .logo {
+      font-size: 3em;
+      color: #3498db;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: 1.8em;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #2c3e50;
+    }
+
+    .subtitle {
+      font-size: 0.9em;
+      color: #7f8c8d;
+      margin-bottom: 25px;
+    }
+
+    /* ===== FORM ===== */
+    form {
+      width: 100%;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    .form-group i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ccc;
+      font-size: 1em;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 12px 12px 40px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      background: #f8f9fa;
+      color: #333;
+      font-size: 1em;
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    input::placeholder {
+      color: #999;
+    }
+
+    input:focus {
+      border-color: #3498db;
+      box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+      background: #ffffff;
+    }
+
+    /* ===== BUTTON ===== */
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      background: #3498db;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    /* ===== LINKS & MESSAGES ===== */
+    .link {
+      margin-top: 20px;
+    }
+
+    .link a {
+      color: #3498db;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .link a:hover {
+      color: #2980b9;
+      text-decoration: underline;
+    }
+
+    .back-link {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.9em;
+    }
+
+    .back-link:hover {
+      color: #3498db;
+    }
+
+    .message {
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      display: none;
+      margin-bottom: 10px;
+    }
+
+    .error-message { background: #e74c3c; }
+    .success-message { background: #27ae60; }
+
+    /* ===== RESPONSIVE FIXES ===== */
+    @media (max-width: 768px) {
+      .login-container {
+        padding: 40px 30px;
+        width: 90%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 30px 20px;
+        border-radius: 20px;
+      }
+
+      .logo {
+        font-size: 2.5em;
+      }
+
+      h2 {
+        font-size: 1.5em;
+      }
+
+      input {
+        padding: 10px 10px 10px 38px;
+        font-size: 0.95em;
+      }
+
+      button {
+        padding: 12px;
+        font-size: 0.95em;
+      }
+
+      .subtitle {
+        font-size: 0.85em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-link">
+    <i class="fas fa-arrow-left"></i> Back to Home
+  </a>
+
+  <div class="login-container">
+    <div class="logo">
+      <i class="fas fa-user-shield"></i>
+    </div>
+    <h2>Admin Login</h2>
+    <p class="subtitle">Access your secure dashboard</p>
+
+    <div id="errorMessage" class="message error-message"></div>
+    <div id="successMessage" class="message success-message"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="username" placeholder="Username" required />
+      </div>
+      <div class="form-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" placeholder="Password" required />
+      </div>
+      <button type="submit">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+    </form>
+
+    <div class="link">
+      <a href="admin_register.html">
+        <i class="fas fa-user-plus"></i> Don’t have an account? Register
+      </a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      const errorDiv = document.getElementById("errorMessage");
+      const successDiv = document.getElementById("successMessage");
+      errorDiv.style.display = "none";
+      successDiv.style.display = "none";
+
+      try {
+        const response = await fetch("http://localhost:3000/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          successDiv.textContent = "Login successful! Redirecting...";
+          successDiv.style.display = "block";
+          localStorage.setItem("token", data.token);
+          setTimeout(() => (window.location.href = "admin-dashboard.html"), 1000);
+        } else {
+          errorDiv.textContent = data.message || "Invalid credentials";
+          errorDiv.style.display = "block";
+        }
+      } catch (err) {
+        errorDiv.textContent = "Error: " + err.message;
+        errorDiv.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* ===== Base ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    /* ===== Navbar ===== */
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 25px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    nav h2 {
+      margin: 0;
+      font-size: 1.4em;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      color: #3498db;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #2980b9;
+    }
+
+    .logout-btn {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: #c0392b;
+    }
+
+    /* ===== Container ===== */
+    .container {
+      padding: 30px 25px;
+      position: relative;
+      z-index: 5;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 25px;
+      color: #2c3e50;
+    }
+
+    /* ===== Table ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      color: #333;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      font-size: 0.95em;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #f8f9fa;
+      color: #2c3e50;
+      text-transform: uppercase;
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    tr:hover {
+      background: #f1f1f1;
+      transition: background 0.3s ease;
+    }
+
+    .delete-btn {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .delete-btn:hover {
+      background: #c0392b;
+    }
+
+    /* ===== Modals ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .modal-content {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(25px);
+      padding: 25px 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      animation: fadeInUp 0.5s ease-out;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .close {
+      position: absolute;
+      top: 8px;
+      right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      color: crimson;
+    }
+
+    .modal-content h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    form label {
+      display: block;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-top: 12px;
+    }
+
+    form input, form select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 0.95em;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    form input:focus, form select:focus {
+      border-color: #3498db;
+    }
+
+    .submit-btn {
+      background: #3498db;
+      color: white;
+      margin-top: 18px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1em;
+      transition: background 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: #2980b9;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .container {
+        padding: 20px;
+      }
+      table {
+        font-size: 0.85em;
+      }
+      th, td {
+        padding: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.5em;
+      }
+      .modal-content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="gradient one"></div>
+  <div class="gradient two"></div>
+
+  <nav>
+    <h2><i class="fas fa-users"></i> Employee Management</h2>
+    <ul>
+      <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="#" onclick="showMarkAttendanceModal()"><i class="fas fa-calendar-check"></i> Mark Attendance</a></li>
+      <li><a href="#" onclick="showAddSalaryModal()"><i class="fas fa-money-bill-wave"></i> Add Salary</a></li>
+    </ul>
+    <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </nav>
+
+  <div class="container">
+    <h1>Admin Dashboard</h1>
+    <table id="employeesTable">
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Department</th><th>Position</th>
+          <th>Phone</th><th>Address</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="employeesBody"></tbody>
+    </table>
+  </div>
+
+  <!-- ✅ Add Salary Modal -->
+  <div id="addSalaryModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeAddSalaryModal()">&times;</span>
+      <h2>Add Salary</h2>
+      <form id="addSalaryForm">
+        <label>Employee:</label>
+        <select id="salaryEmployeeSelect" required></select>
+        <label>Month:</label>
+        <input type="month" id="salaryMonth" required />
+        <label>Amount:</label>
+        <input type="number" id="salaryAmount" required />
+        <button type="submit" class="submit-btn"><i class="fas fa-money-bill"></i> Add Salary</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ✅ Mark Attendance Modal -->
+  <div id="markAttendanceModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeMarkAttendanceModal()">&times;</span>
+      <h2>Mark Attendance</h2>
+      <form id="markAttendanceForm">
+        <label>Employee:</label>
+        <select id="attendanceEmployeeSelect" required></select>
+        <label>Date:</label>
+        <input type="date" id="attendanceDate" required />
+        <label>Status:</label>
+        <select id="attendanceStatus" required>
+          <option value="present">Present</option>
+          <option value="absent">Absent</option>
+        </select>
+        <button type="submit" class="submit-btn"><i class="fas fa-check-circle"></i> Mark Attendance</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) window.location.href = '/';
+
+    async function loadEmployees() {
+      const res = await fetch('http://localhost:3000/api/admin/employees', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.message || 'Failed to load employees');
+      const tbody = document.getElementById('employeesBody');
+      tbody.innerHTML = '';
+      data.forEach(e => {
+        const row = tbody.insertRow();
+        row.innerHTML = `
+          <td>${e.name}</td><td>${e.email}</td><td>${e.department}</td>
+          <td>${e.position}</td><td>${e.phone || ''}</td><td>${e.address || ''}</td>
+          <td>
+            <button class="delete-btn" onclick="deleteEmployee('${e._id}')">Delete</button>
+          </td>`;
+      });
+    }
+
+    async function deleteEmployee(id) {
+      if (!confirm('Delete this employee?')) return;
+      const res = await fetch(`http://localhost:3000/api/admin/employees/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (res.ok) loadEmployees();
+      else alert('Delete failed');
+    }
+
+    function showAddSalaryModal() {
+      loadEmployeesForSalary();
+      document.getElementById('addSalaryModal').style.display = 'flex';
+    }
+
+    function closeAddSalaryModal() {
+      document.getElementById('addSalaryModal').style.display = 'none';
+      document.getElementById('addSalaryForm').reset();
+    }
+
+    async function loadEmployeesForSalary() {
+      const res = await fetch('http://localhost:3000/api/admin/employees', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      const sel = document.getElementById('salaryEmployeeSelect');
+      sel.innerHTML = '<option value="">Select</option>';
+      data.forEach(e => {
+        const o = document.createElement('option');
+        o.value = e._id;
+        o.textContent = `${e.name} - ${e.email}`;
+        sel.appendChild(o);
+      });
+    }
+
+    document.getElementById('addSalaryForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const salaryData = {
+        employeeId: document.getElementById('salaryEmployeeSelect').value,
+        month: document.getElementById('salaryMonth').value,
+        amount: document.getElementById('salaryAmount').value
+      };
+      try {
+        const res = await fetch('http://localhost:3000/api/admin/salary', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify(salaryData)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert('Salary added successfully!');
+          closeAddSalaryModal();
+        } else alert(data.message || 'Failed to add salary');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    });
+
+    function showMarkAttendanceModal() {
+      loadEmployeesForAttendance();
+      document.getElementById('markAttendanceModal').style.display = 'flex';
+    }
+
+    function closeMarkAttendanceModal() {
+      document.getElementById('markAttendanceModal').style.display = 'none';
+      document.getElementById('markAttendanceForm').reset();
+    }
+
+    async function loadEmployeesForAttendance() {
+      const res = await fetch('http://localhost:3000/api/admin/employees', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      const sel = document.getElementById('attendanceEmployeeSelect');
+      sel.innerHTML = '<option value="">Select</option>';
+      data.forEach(e => {
+        const o = document.createElement('option');
+        o.value = e._id;
+        o.textContent = `${e.name} - ${e.email}`;
+        sel.appendChild(o);
+      });
+    }
+
+    document.getElementById('markAttendanceForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const attendanceData = {
+        employeeId: document.getElementById('attendanceEmployeeSelect').value,
+        date: document.getElementById('attendanceDate').value,
+        status: document.getElementById('attendanceStatus').value,
+        time: new Date().toLocaleTimeString()
+      };
+      try {
+        const res = await fetch('http://localhost:3000/api/admin/attendance', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify(attendanceData)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert('Attendance marked successfully!');
+          closeMarkAttendanceModal();
+        } else alert(data.message || 'Failed to mark attendance');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    });
+
+    function logout() {
+      localStorage.removeItem('token');
+      window.location.href = '/';
+    }
+
+    loadEmployees();
+  </script>
+</body>
+</html>

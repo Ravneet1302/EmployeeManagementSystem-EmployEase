@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EmployEase - Employee Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* === GLOBAL STYLES === */
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      color: #333;
+      position: relative;
+    }
+
+    /* === PROJECT TITLE AT TOP === */
+    .top-title {
+      font-size: 3em;
+      font-weight: 800;
+      color: #2c3e50;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 40px;
+      z-index: 20;
+      text-align: center;
+    }
+
+    /* === MAIN CONTAINER === */
+    .container {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 60px;
+      width: 85%;
+      max-width: 900px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 10;
+      margin: 50px 0;
+    }
+
+    /* === HEADER === */
+    .header {
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 4em;
+      color: #3498db;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-top: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #2c3e50;
+    }
+
+    .subtitle {
+      font-size: 1.1em;
+      color: #7f8c8d;
+      margin-top: 10px;
+      font-weight: 300;
+    }
+
+    /* === CARD SECTION === */
+    .card-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 30px;
+      width: 260px;
+      border: 1px solid #e9ecef;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .card i {
+      font-size: 2.5em;
+      color: #3498db;
+      margin-bottom: 15px;
+    }
+
+    .card h2 {
+      margin: 10px 0;
+      font-size: 1.4em;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .card p {
+      font-size: 0.95em;
+      color: #7f8c8d;
+      margin-bottom: 20px;
+    }
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-block;
+      background: #3498db;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #2980b9;
+    }
+
+    /* === FOOTER === */
+    .footer {
+      margin-top: 50px;
+      font-size: 0.9em;
+      color: #7f8c8d;
+    }
+
+    /* === RESPONSIVE DESIGN === */
+    @media (max-width: 1024px) {
+      .container { padding: 40px; max-width: 700px; }
+      h1 { font-size: 2.2em; }
+      .top-title { font-size: 2.5em; margin-top: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 35px; width: 90%; margin-top: 30px; }
+      .card-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+      }
+      .card {
+        width: 80%;
+      }
+      h1 { font-size: 2em; }
+      .logo { font-size: 3em; }
+      .top-title { font-size: 2em; margin-top: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 25px;
+        width: 95%;
+        margin-top: 20px;
+      }
+      h1 { font-size: 1.8em; }
+      .subtitle { font-size: 0.95em; }
+      .card {
+        width: 100%;
+        padding: 25px;
+      }
+      .card i { font-size: 2em; }
+      .btn { padding: 8px 16px; font-size: 0.9em; }
+      .top-title { font-size: 1.8em; margin-top: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Project Title -->
+  <div class="top-title">EmployEase</div>
+
+  <div class="container">
+    <div class="header">
+      <div class="logo"><i class="fas fa-briefcase"></i></div>
+      <h1>Welcome to EmployEase</h1>
+      <p class="subtitle">Simplifying Employee Management with Smart, Seamless Control.</p>
+    </div>
+
+    <div class="card-container">
+      <div class="card" onclick="window.location.href='admin-login.html'">
+        <i class="fas fa-user-shield"></i>
+        <h2>Admin Panel</h2>
+        <p>Manage employees, attendance, and salaries from a unified dashboard.</p>
+        <a href="admin-login.html" class="btn">Admin Access</a>
+      </div>
+
+      <div class="card" onclick="window.location.href='employee-login.html'">
+        <i class="fas fa-user-tie"></i>
+        <h2>Employee Portal</h2>
+        <p>Access your profile, attendance records, and salary details seamlessly.</p>
+        <a href="employee-login.html" class="btn">Employee Login</a>
+      </div>
+
+      <div class="card" onclick="window.location.href='employee-register.html'">
+        <i class="fas fa-user-plus"></i>
+        <h2>Join the Team</h2>
+        <p>New to the company? Register here to become part of the organization.</p>
+        <a href="employee-register.html" class="btn">Register Now</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p><i class="fas fa-lock"></i> Secure Platform with Verified Authentication</p>
+      <p><i class="fas fa-clock"></i> Access Anytime, Anywhere</p>
+    </div>
+  </div>
+</body>
+</html>

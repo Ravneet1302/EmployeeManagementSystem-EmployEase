@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Registration | Employee Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    /* ===== BASE ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #1d2671 0%, #c33764 100%);
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+      position: relative;
+    }
+
+    /* ===== ANIMATED BACKGROUND ===== */
+    .gradient {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.45;
+      animation: float 12s ease-in-out infinite;
+      z-index: 0;
+    }
+    .gradient.one {
+      background: #f39c12;
+      width: 400px;
+      height: 400px;
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+    .gradient.two {
+      background: #ff758c;
+      width: 500px;
+      height: 500px;
+      bottom: 10%;
+      right: 10%;
+      animation-delay: 5s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-25px); }
+    }
+
+    /* ===== CONTAINER ===== */
+    .register-container {
+      position: relative;
+      z-index: 10;
+      backdrop-filter: blur(25px);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 25px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      padding: 50px 40px;
+      width: 90%;
+      max-width: 450px;
+      text-align: center;
+      animation: fadeUp 1s ease forwards;
+      overflow: hidden;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== LOGO ===== */
+    .logo {
+      font-size: 3em;
+      color: #f39c12;
+      text-shadow: 0 0 15px rgba(243, 156, 18, 0.4);
+      margin-bottom: 15px;
+      animation: pulse 3s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* ===== HEADINGS ===== */
+    h2 {
+      font-size: 1.8em;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 0.9em;
+      color: #f0f0f0;
+      margin-bottom: 25px;
+    }
+
+    /* ===== FORM ===== */
+    form {
+      width: 100%;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    .form-group i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ccc;
+      font-size: 1em;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 12px 12px 40px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1em;
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    input:focus {
+      border-color: #f39c12;
+      box-shadow: 0 0 10px rgba(243, 156, 18, 0.3);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* ===== PASSWORD TOGGLE ===== */
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #bbb;
+      cursor: pointer;
+      font-size: 1.1em;
+      transition: color 0.3s;
+    }
+
+    .password-toggle:hover {
+      color: #f39c12;
+    }
+
+    /* ===== PASSWORD STRENGTH BAR ===== */
+    .password-strength {
+      margin-top: 5px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .password-strength-bar {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+    .strength-weak { background-color: #e74c3c; width: 33%; }
+    .strength-medium { background-color: #f39c12; width: 66%; }
+    .strength-strong { background-color: #27ae60; width: 100%; }
+
+    /* ===== BUTTON ===== */
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f39c12, #e67e22);
+      color: white;
+      box-shadow: 0 8px 20px rgba(243, 156, 18, 0.25);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    button:hover::before { left: 100%; }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(243, 156, 18, 0.4);
+    }
+
+    /* ===== LINKS & MESSAGES ===== */
+    .link {
+      margin-top: 20px;
+    }
+    .link a {
+      color: #f39c12;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.3s ease;
+    }
+    .link a:hover {
+      color: #e67e22;
+      text-decoration: underline;
+    }
+
+    .back-link {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-weight: 500;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.9em;
+    }
+    .back-link:hover { color: white; }
+
+    .message {
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      display: none;
+      margin-bottom: 10px;
+    }
+    .error-message { background: #e74c3c; }
+    .success-message { background: #27ae60; }
+
+    /* ===== RESPONSIVE FIXES ===== */
+    @media (max-width: 480px) {
+      .register-container {
+        padding: 30px 20px;
+        border-radius: 20px;
+      }
+      .logo { font-size: 2.5em; }
+      h2 { font-size: 1.5em; }
+      input { padding: 10px 10px 10px 38px; font-size: 0.95em; }
+      button { padding: 12px; font-size: 0.95em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gradient one"></div>
+  <div class="gradient two"></div>
+
+  <a href="index.html" class="back-link">
+    <i class="fas fa-arrow-left"></i> Back to Home
+  </a>
+
+  <div class="register-container">
+    <div class="logo">
+      <i class="fas fa-user-cog"></i>
+    </div>
+    <h2>Admin Registration</h2>
+    <p class="subtitle">Create your secure administrator account</p>
+
+    <div id="errorMessage" class="message error-message"></div>
+    <div id="successMessage" class="message success-message"></div>
+
+    <form id="registerForm">
+      <div class="form-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="username" placeholder="Username" required />
+      </div>
+      <div class="form-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="email" placeholder="Email" required />
+      </div>
+      <div class="form-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" placeholder="Password" required />
+        <i class="fas fa-eye password-toggle" onclick="togglePassword()"></i>
+        <div class="password-strength">
+          <div class="password-strength-bar" id="passwordStrength"></div>
+        </div>
+      </div>
+      <button type="submit">
+        <i class="fas fa-user-plus"></i> Register
+      </button>
+    </form>
+
+    <div class="link">
+      <a href="admin-login.html">
+        <i class="fas fa-sign-in-alt"></i> Already have an account? Login
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const passwordInput = document.getElementById("password");
+      const toggleIcon = document.querySelector(".password-toggle");
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleIcon.classList.replace("fa-eye", "fa-eye-slash");
+      } else {
+        passwordInput.type = "password";
+        toggleIcon.classList.replace("fa-eye-slash", "fa-eye");
+      }
+    }
+
+    function checkPasswordStrength(password) {
+      const strengthBar = document.getElementById("passwordStrength");
+      strengthBar.className = "password-strength-bar";
+      if (!password.length) return;
+
+      let strength = 0;
+      if (password.length >= 8) strength++;
+      if (/[a-z]/.test(password)) strength++;
+      if (/[A-Z]/.test(password)) strength++;
+      if (/[0-9]/.test(password)) strength++;
+      if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+      if (strength <= 2) strengthBar.classList.add("strength-weak");
+      else if (strength <= 4) strengthBar.classList.add("strength-medium");
+      else strengthBar.classList.add("strength-strong");
+    }
+
+    document.getElementById("password").addEventListener("input", (e) => {
+      checkPasswordStrength(e.target.value);
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("username").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      const errorDiv = document.getElementById("errorMessage");
+      const successDiv = document.getElementById("successMessage");
+      errorDiv.style.display = "none";
+      successDiv.style.display = "none";
+
+      try {
+        const response = await fetch("http://localhost:3000/api/admin/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, email, password }),
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+          successDiv.textContent = "Registration successful! Redirecting...";
+          successDiv.style.display = "block";
+          setTimeout(() => (window.location.href = "admin-login.html"), 1500);
+        } else {
+          errorDiv.textContent = data.message || "Registration failed";
+          errorDiv.style.display = "block";
+        }
+      } catch (err) {
+        errorDiv.textContent = "Error: " + err.message;
+        errorDiv.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
